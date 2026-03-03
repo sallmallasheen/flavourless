@@ -1,0 +1,59 @@
+<html>
+<head>
+<title>
+My to-do list 
+</title>
+</head>
+<body>
+<marquee>hellooo, guys. Welcome back to my YouTube channel. This is directed by a YouTuber called Lexi Rivera. I’ve just watched it, so I decided to write it!</marquee>
+<center>
+<h1><em>Salma</em>’s to-do list</h1>
+</center>
+
+<div id="todo-container">
+<h1><mark><em>To-do list</em></mark></h1>
+<input type="text" id="taskInput" placeholder="enter a task">
+<button onclick="addTask()">Add Task</button>
+<ol id="tasklist"></ol>
+</div>
+
+<p>YOU WASTE MORE TIME AVOIDING THE TASK</p><hr />
+<p>
+<small>than it would take it to just do it</small>
+</p>
+
+<button command="show-modal" commandfor="my-dialog">Click here</button>
+<dialog id="my-dialog">
+<p>What are u wating for? Go do your tasks. Take it from Salma, it’s better to do it now!</p>
+<button commandfor="my-dialog" command="close">Close</button>
+</dialog><br>
+
+<input type="radio" id="a" name="a" value="Be happy and be a good organiser">
+<label for="a">Be happy and be a good organiser.</label><br>
+<input type="radio" id="ah" name="a" value="Fail, but u will start again">
+<label for="ah">Fail, but u will start again.</label><br>
+<input type="radio" id="ahh" name="a" value="Fail, and u will do nothing. I hate u already.">
+<label for="ahh">Fail, and u will do nothing. I hate u already.</label><br>
+
+<script>
+function addTask() {
+const input = document.getElementById('taskInput');
+const list = document.getElementById('tasklist');
+const text = input.value.trim();
+if (text === "") return;
+const tags = text.match(/#\w+/g) || [];
+const cleanText = text.replace(/#\w+/g, '').trim();
+const li = document.createElement('li');
+li.innerHTML = `
+<span>${cleanText}</span>
+<span>${tags.join(' ')}</span>
+<button onclick="this.parentElement.remove()">x</button>
+`;
+list.appendChild(li);
+input.value = '';
+}
+</script>
+</body>
+</html>
+
+
